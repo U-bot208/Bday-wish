@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Special One 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background-color: #ffe6f0;
+    background-image: 
+        linear-gradient(#ffb6c1 1px, transparent 1px),
+        linear-gradient(90deg, #ffb6c1 1px, transparent 1px);
+    background-size: 40px 40px;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffccdd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input, button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px;
+}
+
+button {
+    background: hotpink;
+    color: white;
+    cursor: pointer;
+}
+
+#mainContent {
+    display: none;
+    padding: 20px;
+}
+
+.box {
+    background: #fff0f5;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px pink;
+}
+
+h1 { color: deeppink; }
+
+#message {
+    white-space: pre-wrap;
+    font-size: 18px;
+}
+
+/* Images */
+.imgStyle {
+    width: 200px;
+    border-radius: 20px;
+    margin: 10px;
+    box-shadow: 0 0 10px pink;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+/* Love Meter */
+#loveBox {
+    font-size: 22px;
+    color: deeppink;
+}
+
+/* Surprise */
+#surprise {
+    display: none;
+    font-size: 20px;
+    color: hotpink;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+
+    <!-- IMAGE 1 -->
+    <img src="image1.jpg" class="imgStyle">
+
+    <h2>🔒 Enter Password 💖</h2>
+    <input type="password" id="password">
+    <button onclick="checkPassword()">Unlock 💌</button>
+</div>
+
+<div id="mainContent">
+
+    <h1>Happy Birthday Dear ❤️ 🎂💖</h1>
+
+    <div class="box">
+        <h2>🎀 Today is your special day 🎀</h2>
+        <p>✨ 8 April ✨</p>
+    </div>
+
+    <div class="box">
+        <h2>💌 For You</h2>
+        <p id="message"></p>
+    </div>
+
+    <div class="box">
+        <h2>💞 Love Meter 💞</h2>
+        <p id="loveBox">Calculating... 💭</p>
+    </div>
+
+    <div class="box">
+        <h2>💭#facts</h2>
+        <p>"You = My Happiness 💖"</p>
+        <p>"Too cute to ignore 😤💕"</p>
+        <p>"My fav person 🥺✨"</p>
+    </div>
+
+    <button onclick="showSurprise()">Click Me 🎁</button>
+    <p id="surprise">💖 I LOVE YOU SO MUCH 😭💞 woshing u a very happy bday💖</p>
+
+    <br><br>
+    <button onclick="toggleMusic()">🎵 Play / Pause Music</button>
+
+    <!-- IMAGE 2 -->
+    <div class="box">
+        <h2>💖 Just for You 💖</h2>
+        <img src="image2.jpg" class="imgStyle">
+    </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword() {
+    let pass = document.getElementById("password").value;
+    if(pass === "DIVYAforU") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startTyping();
+        startHearts();
+        showLove();
+
+        let music = document.getElementById("bgMusic");
+        music.play().catch(() => {
+            console.log("Autoplay blocked 😤");
+        });
+
+    } else {
+        alert("Wrong password 😤");
+    }
+}
+
+let text = `Happy Birthday Divya❤️
+
+Being around you just feels right… calm, warm, and real. The way you care and stay kind without trying too hard—it’s rare, and honestly, it’s what makes you different.
+
+I might not say it much, but you’ve become someone really important to me. There’s something about you that just stays on my mind.
+
+Stay the same… soft, genuine, and lovely. The world needs more of that, and I’m just glad I got to know it through you.
+
+Hope your day feels as special as you make others feel ✨`;
+
+let i = 0;
+
+function startTyping() {
+    function type() {
+        if (i < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+    type();
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+function showLove() {
+    let percent = Math.floor(Math.random() * 21) + 80;
+    document.getElementById("loveBox").innerHTML = percent + "% 💖 Love!";
+}
+
+function toggleMusic() {
+    let music = document.getElementById("bgMusic");
+    if (music.paused) music.play();
+    else music.pause();
+}
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+</script>
+
+</body>
+</html>
